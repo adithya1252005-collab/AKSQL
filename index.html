@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mini SQL Engine</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AK SQL Engine</h1>
+
+    <p style="text-align:center; margin-bottom:30px;">
+        Upload CSV/Excel files and execute SQL queries instantly
+    </p>
+
+<form action="/run"
+      method="POST"
+      enctype="multipart/form-data">
+
+    <input type="file"
+           name="file">
+
+    {% if filename %}
+        <p id="fileName">
+            Current File: {{ filename }}
+        </p>
+    {% else %}
+        <p id="fileName">
+            No file selected
+        </p>
+    {% endif %}
+
+    <textarea
+        name="query"
+        placeholder="Enter SQL Query"></textarea>
+
+    <button type="submit">
+        Run Query
+    </button>
+
+    <a href="/remove">
+        <button type="button"
+                id="removeBtn">
+            Remove File
+        </button>
+    </a>
+
+</form>
+
+<div class="result-box">
+
+    <h3>Results</h3>
+
+    <pre>{{ result | safe }}</pre>
+
+</div>
+<div class="query-help">
+
+    <h2>Supported Queries</h2>
+
+    <table class="query-table">
+
+        <tr>
+            <th>Operation</th>
+            <th>Syntax</th>
+        </tr>
+
+        <tr>
+            <td>Select all rows</td>
+            <td>SELECT * FROM {{ filename.split('.')[0].upper() if filename else "TABLE" }}</td>
+        </tr>
+
+        <tr>
+            <td>Select specific columns</td>
+            <td>SELECT name FROM {{ filename.split('.')[0].upper() if filename else "TABLE" }}</td>
+        </tr>
+
+        <tr>
+            <td>Select multiple columns</td>
+            <td>SELECT id,name FROM {{ filename.split('.')[0].upper() if filename else "TABLE" }}</td>
+        </tr>
+
+        <tr>
+            <td>Maximum value</td>
+            <td>SELECT MAX(column_name)</td>
+        </tr>
+
+        <tr>
+            <td>Minimum value</td>
+            <td>SELECT MIN(column_name)</td>
+        </tr>
+
+        <tr>
+            <td>Average value</td>
+            <td>SELECT AVG(column_name)</td>
+        </tr>
+
+        <tr>
+            <td>Sum of values</td>
+            <td>SELECT SUM(column_name)</td>
+        </tr>
+
+        <tr>
+            <td>Count rows</td>
+            <td>SELECT COUNT(*)</td>
+        </tr>
+
+        <tr>
+            <td>WHERE condition</td>
+            <td>SELECT * FROM {{ filename.split('.')[0].upper() if filename else "TABLE" }} WHERE id=2</td>
+        </tr>
+
+        <tr>
+            <td>Sort descending</td>
+            <td>SELECT * FROM {{ filename.split('.')[0].upper() if filename else "TABLE" }} ORDER BY column_name DESC</td>
+        </tr>
+
+        <tr>
+            <td>Insert row</td>
+            <td>INSERT INTO {{ filename.split('.')[0].upper() if filename else "TABLE" }} VALUES (6,Rohit,91)</td>
+        </tr>
+
+        <tr>
+            <td>Delete row</td>
+            <td>DELETE FROM {{ filename.split('.')[0].upper() if filename else "TABLE" }} WHERE id=2</td>
+        </tr>
+
+        <tr>
+            <td>Update row</td>
+            <td>UPDATE {{ filename.split('.')[0].upper() if filename else "TABLE" }} SET marks=95 WHERE id=1</td>
+        </tr>
+
+    </table>
+
+</div>
+
+</div>
+<script src="{{ url_for('static',
+filename='script.js') }}">
+</script>
+</body>
+
+</html>
